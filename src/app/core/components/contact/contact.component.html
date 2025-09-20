@@ -1,0 +1,25 @@
+<div class="container">
+    <h1 class="glass-text ">GET IN TOUCH</h1>
+    <p class="text-gap">Have a project in mind, interested in prints, any questions, or ready to book a session?
+Please complete the form below — I'll be in touch shortly.</p>
+
+<div class="glass-card form-wrap">
+    <h2 class="form-head">Send a Message</h2>
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+      <input type="text" formControlName="name" placeholder="Your Name" class="input" />
+       <div class="error" *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.invalid">
+      <small *ngIf="contactForm.get('name')?.errors?.['required']">Name is required.</small>
+      </div>
+      <input type="email" formControlName="email" placeholder="Your Email" class="input" />
+      <div class="error" *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid">
+      <small *ngIf="contactForm.get('email')?.errors?.['required']">Email is required.</small>
+      <small *ngIf="contactForm.get('email')?.errors?.['email']">Please enter a valid email address.</small>
+    </div>
+      <textarea rows="4" formControlName="message" placeholder="Your Message"></textarea>
+      <div class="error" *ngIf="contactForm.get('message')?.touched && contactForm.get('message')?.invalid">
+      <small *ngIf="contactForm.get('message')?.errors?.['required']">Message is required.</small>
+    </div>
+      <button type="submit" class="btn">Send</button>
+    </form>
+  </div>
+</div>

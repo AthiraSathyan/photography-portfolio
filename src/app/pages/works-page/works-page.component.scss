@@ -1,0 +1,150 @@
+/* ========== BASE STYLES ========== */
+/* ========== BASE STYLES ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+@font-face {
+  font-family: 'DitDot';
+  src: url('/assets/fonts/DidotTitle.otf');
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: black;
+  overflow-x: hidden; /* Prevents horizontal scroll */
+}
+
+/* ========== MAIN CONTAINER ========== */
+.main {
+  position: absolute;
+  top:0;
+  left: 0;
+  width: 100% ;
+  display: flex;
+  flex-direction: column;
+  background-color: black;
+  color: #f4f4f4;
+  font-size: 'DitDot';
+}
+
+/* ========== NAV STYLES ========== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: black;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  width: 11rem;
+  margin-bottom: 0.5rem;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  color: #f4f4f4;
+  background: none;
+  border: none;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #d8d7d7;
+  font-weight: 500;
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  font-weight: bold;
+  color: white;
+}
+
+/* ========== CONTENT ========== */
+.content {
+  width: 100%;
+  padding-top: 200px;
+  min-height: 100vh;
+  background-color: black;
+  color: #f4f4f4;
+  transition: padding-top 0.3s ease;
+}
+
+/* ========== SOCIAL ICONS ========== */
+.social-icons {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 1rem;
+  z-index: 4;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.social-icons a {
+  color: #f4f4f4;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: white;
+}
+
+/* ========== MOBILE RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 1rem;
+  }
+
+  .navbar.active {
+    display: flex;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+
+  /* When menu is open, increase content padding */
+  .main.menu-open .content {
+    padding-top: 360px;
+  }
+}

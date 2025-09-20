@@ -1,0 +1,63 @@
+<!-- <div class="main">
+  <div class="nav">
+     <img src="assets/logo/logo3.png" class="logo" alt="Logo" />
+     <div class="menu-toggle" id="menu-toggle" (click)="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </div>
+  <nav [class.active]="menuActive" class="navbar">
+    <ul>
+      <a routerLink="/works" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Works</a>
+    <a routerLink="/works/prints" routerLinkActive="active">Prints</a>
+    <a routerLink="/works/events" routerLinkActive="active">Events And Shoots</a>
+  <a routerLink="/works/about" routerLinkActive="active">About</a>
+  <a routerLink="/works/contact" routerLinkActive="active">Contact</a>
+  </ul>
+  </nav>
+   </div>
+<div class="content">
+ <router-outlet></router-outlet>
+  </div> 
+   <div class="social-icons">
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+  </div>
+</div>
+
+ -->
+
+
+
+ <div class="main" [class.menu-open]="menuActive">
+  <div class="nav">
+    <img src="assets/logo/logo3.png" class="logo" alt="Logo" />
+
+    <!-- Menu Toggle (Hamburger) -->
+    <div class="menu-toggle" (click)="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar" [class.active]="menuActive">
+      <ul>
+        <a routerLink="/works" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Works</a>
+        <a routerLink="/works/prints" routerLinkActive="active">Prints</a>
+        <a routerLink="/works/events" routerLinkActive="active">Events & Private Shoots</a>
+        <a routerLink="/works/about" routerLinkActive="active">About</a>
+        <a routerLink="/works/contact" routerLinkActive="active">Contact</a>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Page Content -->
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Social Icons -->
+  <div class="social-icons">
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+  </div>
+</div>

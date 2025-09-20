@@ -1,0 +1,47 @@
+.social-sidebar {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1000;
+}
+
+.social-sidebar a {
+  color: white;
+  padding: 0.5rem;
+  font-size: 20px;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.social-sidebar a:hover {
+  color: black; /* highlight color */
+}
+.transparent-icon {
+  color: black; /* or any color */
+  font-size: 24px;
+  background: none;
+  opacity: 0.6; /* semi-transparent */
+  transition: opacity 0.3s;
+}
+/* Default: vertical sidebar (desktop) */
+
+/* Mobile: footer bar */
+@media screen and (max-width: 768px) {
+  .social-sidebar {
+    flex-direction: row;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    transform: none;
+   justify-content: center;
+        padding: 2rem;
+    border-radius: 0 5px 5px 0;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  }
+}

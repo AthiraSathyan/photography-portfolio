@@ -1,0 +1,9 @@
+<div class="slideshow-container">
+  <div
+    class="slide"
+    *ngFor="let image of images; let i = index"
+    [ngStyle]="{'background-image': 'url(' + image + ')'}"
+    [class.active]="i === currentIndex">
+  </div>
+  <div class="overlay"></div>
+</div>

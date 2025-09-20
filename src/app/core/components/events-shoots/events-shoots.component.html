@@ -1,0 +1,11 @@
+<div class="container">
+    <div
+      class="card"
+      *ngFor="let card of cards"
+      (click)="navigate(card.route)"
+    >
+      <img [src]="card.imgSrc" [alt]="card.title">
+      <div class="title">{{ card.title }}</div>
+    </div>
+  </div>
+  
